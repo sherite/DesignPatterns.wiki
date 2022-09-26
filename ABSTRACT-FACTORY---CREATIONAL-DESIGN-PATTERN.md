@@ -78,8 +78,6 @@ implementation. To create different product objects, clients should use
 a different concrete factory.
 · AbstractFactory defers creation of product objects to its ConcreteFactory
 subclass.
-Design Patterns: Elements of Reusable Object-Oriented Software
-102
 
 CONSEQUENCES
 
