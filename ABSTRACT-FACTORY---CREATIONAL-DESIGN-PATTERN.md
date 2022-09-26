@@ -52,7 +52,7 @@ just their interfaces, not their implementations.
 
 STRUCTURE
 
-PARTICPANTS
+PARTICIPANTS
 
 · AbstractFactory (WidgetFactory)
 o declares an interface for operations that create abstract product objects.
