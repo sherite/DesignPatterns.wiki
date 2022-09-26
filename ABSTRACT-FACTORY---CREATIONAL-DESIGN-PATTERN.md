@@ -1,5 +1,3 @@
-ABSTRACT FACTORY - CREATIONAL DESIGN PATTERN
-
 INTENT
 
 Provide an interface for creating families of related or dependent objects without
