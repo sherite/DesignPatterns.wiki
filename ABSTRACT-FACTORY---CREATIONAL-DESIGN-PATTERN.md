@@ -10,43 +10,52 @@ Kit
 MOTIVATION
 
 Consider a user interface toolkit that supports multiple look-and-feel standards,
-such as Motif and Presentation Manager. Different look-and-feels define different
-appearances and behaviors for user interface "widgets" like scroll bars, windows,
-and buttons. To be portable across look-and-feel standards, an application should
-not hard-code its widgets for a particular look and feel. Instantiating
-look-and-feel-specific classes of widgets throughout the application makes it
-hard to change the look and feel later.
+such as Motif and Presentation Manager. 
+
+Different look-and-feels define different appearances and behaviors for user interface 
+"widgets" like scroll bars, windows, and buttons. To be portable across look-and-feel 
+standards, an application should not hard-code its widgets for a particular look and 
+feel. Instantiating look-and-feel-specific classes of widgets throughout the application 
+makes it hard to change the look and feel later.
+
 We can solve this problem by defining an abstract WidgetFactory class that declares
-an interface for creating each basic kind of widget. There's also an abstract
-class for each kind of widget, and concrete subclasses implement widgets for
-specific look-and-feel standards. WidgetFactory's interface has an operation that
-returns a new widget object for each abstract widget class. Clients call these
-operations to obtain widget instances, but clients aren't aware of the concrete
-classes they're using. Thus clients stay independent of the prevailing look and
-feel.
+an interface for creating each basic kind of widget. 
+
+There's also an abstract class for each kind of widget, and concrete subclasses 
+implement widgets for specific look-and-feel standards. 
+
+WidgetFactory's interface has an operation that returns a new widget object for each 
+abstract widget class. Clients call these operations to obtain widget instances, but 
+clients aren't aware of the concrete classes they're using. Thus clients stay independent 
+of the prevailing look and feel.
 
 There is a concrete subclass of WidgetFactory for each look-and-feel standard.
 Each subclass implements the operations to create the appropriate widget for the
-look and feel. For example, the CreateScrollBar operation on the
-MotifWidgetFactory instantiates and returns a Motif scroll bar, while the
-corresponding operation on the PMWidgetFactory returns a scroll bar for
-Presentation Manager. Clients create widgets solely through the WidgetFactory
-interface and have no knowledge of the classes that implement widgets for a
-particular look and feel. In other words, clients only have to commit to an interface
+look and feel. 
+
+For example, the CreateScrollBar operation on the MotifWidgetFactory instantiates and 
+returns a Motif scroll bar, while the corresponding operation on the PMWidgetFactory 
+returns a scroll bar for Presentation Manager. Clients create widgets solely through 
+the WidgetFactory interface and have no knowledge of the classes that implement widgets 
+for a particular look and feel. In other words, clients only have to commit to an interface
 defined by an abstract class, not a particular concrete class.
+
 A WidgetFactory also enforces dependencies between the concrete widget classes.
-A Motif scroll bar should be used with a Motif button and a Motif text editor,
-and that constraint is enforced automatically as a consequence of using a
-MotifWidgetFactory.
+A Motif scroll bar should be used with a Motif button and a Motif text editor, and that 
+constraint is enforced automatically as a consequence of using a MotifWidgetFactory.
 
 APPLICABILITY
 
 Use the Abstract Factory pattern when
+
 · a system should be independent of how its products are created, composed,
 and represented.
+
 · a system should be configured with one of multiple families of products.
+
 · a family of related product objects is designed to be used together, and
 you need to enforce this constraint.
+
 · you want to provide a class library of products, and you want to reveal
 just their interfaces, not their implementations.
 
@@ -74,6 +83,7 @@ COLLABORATIONS
 This concrete factory creates product objects having a particular
 implementation. To create different product objects, clients should use
 a different concrete factory.
+
 · AbstractFactory defers creation of product objects to its ConcreteFactory
 subclass.
 
@@ -133,35 +143,13 @@ initialized with a prototypical instance of each product in the family,
 and it creates a new product by cloning its prototype. The Prototype-based
 approach eliminates the need for a new concrete factory class for each new
 product family.
-Here's a way to implement a Prototype-based factory in Smalltalk. The
-concrete factory stores the prototypes to be cloned in a dictionary called
-partCatalog. The method make: retrieves the prototype and clones it:
-make: partName
-^ (partCatalog at: partName) copy
-The concrete factory has a method for adding parts to the catalog.
-addPart: partTemplate named: partName
-partCatalog at: partName put: partTemplate
-Prototypes are added to the factory by identifying them with a symbol:
-aFactory addPart: aPrototype named: #ACMEWidget
-A variation on the Prototype-based approach is possible in languages that
-treat classes as first-class objects (Smalltalk and Objective C, for
-example). You can think of a class in these languages as a degenerate factory
-that creates only one kind of product. You can store classes inside a
-concrete factory that create the various concrete products in variables,
-much like prototypes. These classes create new instances on behalf of the
-concrete factory. You define a new factory by initializing an instance of
+You can store classes inside a concrete factory that create the various 
+concrete products in variables, much like prototypes. 
+These classes create new instances on behalf of the concrete factory. 
+You define a new factory by initializing an instance of
 a concrete factory with classes of products rather than by subclassing.
 This approach takes advantage of language characteristics, whereas the pure
 Prototype-based approach is language-independent.
-Like the Prototype-based factory in Smalltalk just discussed, the
-class-based version will have a single instance variable partCatalog, which
-is a dictionary whose key is the name of the part. Instead of storing
-prototypes to be cloned, partCatalog stores the classes of the products.
-The method make: now looks like this:
-make: partName
-Design Patterns: Elements of Reusable Object-Oriented Software
-104
-^ (partCatalog at: partName) new
 
 3. Defining extensible factories. 
 AbstractFactory usually defines a different operation for each kind of 
@@ -175,21 +163,15 @@ else that identifies the kind of product. In fact with this approach,
 AbstractFactory only needs a single "Make" operation with a parameter
 indicating the kind of object to create. This is the technique used in the
 Prototype- and the class-based abstract factories discussed earlier.
-This variation is easier to use in a dynamically typed language like
-Smalltalk than in a statically typed language like C++. You can use it in
-C++ only when all objects have the same abstract base class or when the
-product objects can be safely coerced to the correct type by the client
-that requested them. The implementation section of Factory Method (121)
-shows how to implement such parameterized operations in C++.
+
 But even when no coercion is needed, an inherent problem remains: All
 products are returned to the client with the same abstract interface as
 given by the return type. The client will not be able to differentiate or
 make safe assumptions about the class of a product. If clients need to
 perform subclass-specific operations, they won't be accessible through the
-abstract interface. Although the client could perform a downcast (e.g.,
-with dynamic_cast in C++), that's not always feasible or safe, because the
-downcast can fail. This is the classic trade-off for a highly flexible and
-extensible interface.
+abstract interface. Although the client could perform a downcast, that's 
+not always feasible or safe, because the downcast can fail. This is the 
+classic trade-off for a highly flexible and extensible interface.
 
 KNOWN USES
 
@@ -212,4 +194,5 @@ RELATED PATTERNS
 
 AbstractFactory classes are often implemented with factory methods, but they can 
 also be implemented using Prototype. 
+
 A concrete factory is often a singleton.
