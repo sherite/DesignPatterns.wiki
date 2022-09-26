@@ -50,8 +50,6 @@ you need to enforce this constraint.
 · you want to provide a class library of products, and you want to reveal
 just their interfaces, not their implementations.
 
-STRUCTURE
-
 PARTICIPANTS
 
 · AbstractFactory (WidgetFactory)
